@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolve Sleep Health pilot: AP timeline</title>
+<meta name="claude:search" content="Pilot timeline">
+<style>
+/* Ledger Ink: Adopt's design tokens and component styles, generated from the Ledger Ink design system.
+ * Light (Paper white) on :root. Dark (Midnight) only with data-theme="dark" on <html>, never from the OS setting.
+ * Other grounds: data-theme="warm-sand" | "cool-grey" (light), "graphite" | "warm-charcoal" (dark).
+ * Brand swatch: Blue by default; to use another, set --accent, --accent-hover, --accent-soft, --accent-2,
+ * --accent-fill, --accent-fill-hover and --on-fill from its --brand-<swatch>-* tokens. Never write a literal colour. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+:root {
+  color-scheme: light;
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-64: 64px;
+  --r-pill: 4px;
+  --r-btn: 6px;
+  --r-card: 10px;
+  --r-modal: 12px;
+  --r-capsule: 999px;
+  --h-button: 34px;
+  --h-button-sm: 28px;
+  --h-button-xs: 24px;
+  --h-input: 32px;
+  --h-chip: 30px;
+  --h-pill: 22px;
+  --h-row: 44px;
+  --w-drawer: 560px;
+  --w-content-max: 1600px;
+  --t-fast: .12s;
+  --t-base: .2s;
+  --t-scrim: .15s;
+  --t-sheet: .22s;
+  --t-flash: 2.2s;
+  --t-breathe: 1.8s;
+  --shadow-card: 0 1px 2px rgba(20, 22, 26, .04);
+  --shadow-pop: 0 10px 30px rgba(20, 22, 26, .12), 0 2px 6px rgba(20, 22, 26, .06);
+  --frame: #efeff1;
+  --paper: #ffffff;
+  --canvas: #f4f4f5;
+  --sunken: #f6f6f7;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --hover: #f2f2f4;
+  --line: #e6e6e9;
+  --line-strong: #d4d4d8;
+  --text: #18181b;
+  --muted: #5f6168;
+  --faint: #8b8d94;
+  --ink: #15171a;
+  --ink-hover: #2c2f34;
+  --on-ink: #ffffff;
+  --accent: #1f4e8c;
+  --accent-hover: #183f72;
+  --accent-soft: rgba(31, 78, 140, .08);
+  --accent-line: rgba(31, 78, 140, .30);
+  --accent-2: #a9bedb;
+  --accent-fill: #1f4e8c;
+  --accent-fill-hover: #183f72;
+  --on-fill: #ffffff;
+  --sel-bg: var(--accent-fill);
+  --sel-fg: var(--on-fill);
+  --sel-line: var(--accent-fill);
+  --ok: #2f6b45;
+  --ok-bg: #e7f0e9;
+  --rv: #8a5a12;
+  --rv-bg: #f6eedf;
+  --ex: #a3291f;
+  --ex-bg: #f8e6e3;
+  --dr: #5f6368;
+  --dr-bg: #eeeeeb;
+  --skel: #f1f1f3;
+  --scrim: rgba(17, 18, 20, .30);
+  --bubble: #1f2226;
+  --on-bubble: #ffffff;
+  --logo-tile: #ffffff;
+  --term-bg: #0f172a;
+  --term-line: #1e293b;
+  --term-rule: rgba(148, 163, 184, .12);
+  --term-text: #e2e8f0;
+  --term-muted: #94a3b8;
+  --term-out: #cbd5e1;
+  --term-err: #fca5a5;
+  --term-err-bg: rgba(239, 68, 68, .12);
+  --term-link: #93c5fd;
+  --sheet: #ffffff;
+  --sheet-ink: #1d1d1f;
+  --sheet-mute: #5c5f64;
+  --sheet-rule: #d9d9d6;
+  --sheet-fill: #f2f2ef;
+  --sheet-hl: #fbe7b5;
+  --sheet-ev: #cfe0f7;
+  --pv-canvas: #e8e8eb;
+  --brand-ink-accent: var(--text);
+  --brand-ink-accent-hover: var(--muted);
+  --brand-ink-accent-soft: rgba(24, 24, 27, .06);
+  --brand-ink-accent-2: var(--line-strong);
+  --brand-ink-fill: var(--ink);
+  --brand-ink-fill-hover: var(--ink-hover);
+  --brand-ink-on-fill: var(--on-ink);
+  --brand-blue-accent: #1f4e8c;
+  --brand-blue-accent-hover: #183f72;
+  --brand-blue-accent-soft: rgba(31, 78, 140, .08);
+  --brand-blue-accent-2: #a9bedb;
+  --brand-blue-fill: #1f4e8c;
+  --brand-blue-fill-hover: #183f72;
+  --brand-blue-on-fill: #ffffff;
+  --brand-green-accent: #477157;
+  --brand-green-accent-hover: #3d634b;
+  --brand-green-accent-soft: rgba(71, 113, 87, .10);
+  --brand-green-accent-2: #cfe0d5;
+  --brand-green-fill: #4f7a60;
+  --brand-green-fill-hover: #436a53;
+  --brand-green-on-fill: #ffffff;
+  --brand-teal-accent: #0f6a73;
+  --brand-teal-accent-hover: #0c555c;
+  --brand-teal-accent-soft: rgba(15, 106, 115, .08);
+  --brand-teal-accent-2: #9fc3c7;
+  --brand-teal-fill: #0f6a73;
+  --brand-teal-fill-hover: #0c555c;
+  --brand-teal-on-fill: #ffffff;
+  --brand-brown-accent: #6e4a33;
+  --brand-brown-accent-hover: #583b29;
+  --brand-brown-accent-soft: rgba(110, 74, 51, .08);
+  --brand-brown-accent-2: #c5b7ad;
+  --brand-brown-fill: #6e4a33;
+  --brand-brown-fill-hover: #583b29;
+  --brand-brown-on-fill: #ffffff;
+  --brand-graphite-accent: #3f4650;
+  --brand-graphite-accent-hover: #323840;
+  --brand-graphite-accent-soft: rgba(63, 70, 80, .08);
+  --brand-graphite-accent-2: #b2b5b9;
+  --brand-graphite-fill: #3f4650;
+  --brand-graphite-fill-hover: #323840;
+  --brand-graphite-on-fill: #ffffff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --frame: #07090d;
+  --paper: #0d1117;
+  --canvas: #121820;
+  --sunken: #0f141b;
+  --surface: #151b23;
+  --raised: #1b222c;
+  --hover: #1a212b;
+  --line: #232b35;
+  --line-strong: #33404d;
+  --text: #e6edf3;
+  --muted: #9aa6b2;
+  --faint: #76828e;
+  --ink: #34373e;
+  --ink-hover: #3d4048;
+  --on-ink: #f2f3f5;
+  --accent: #86abdf;
+  --accent-hover: #a3c0e8;
+  --accent-soft: rgba(134, 171, 223, .14);
+  --accent-line: rgba(134, 171, 223, .38);
+  --accent-2: #3f5878;
+  --accent-fill: #86abdf;
+  --accent-fill-hover: #a3c0e8;
+  --on-fill: #111214;
+  --ok: #7fc296;
+  --ok-bg: rgba(127, 194, 150, .14);
+  --rv: #dcae5e;
+  --rv-bg: rgba(220, 174, 94, .15);
+  --ex: #ec8a7e;
+  --ex-bg: rgba(236, 138, 126, .15);
+  --dr: #a7aab0;
+  --dr-bg: rgba(167, 170, 176, .12);
+  --skel: #1d242e;
+  --scrim: rgba(0, 0, 0, .55);
+  --bubble: #2b2e34;
+  --on-bubble: #eceef0;
+  --logo-tile: var(--raised);
+  --pv-canvas: #090c11;
+  --brand-ink-accent-soft: rgba(230, 237, 243, .08);
+  --brand-blue-accent: #86abdf;
+  --brand-blue-accent-hover: #a3c0e8;
+  --brand-blue-accent-soft: rgba(134, 171, 223, .14);
+  --brand-blue-accent-2: #3f5878;
+  --brand-blue-fill: #86abdf;
+  --brand-blue-fill-hover: #a3c0e8;
+  --brand-blue-on-fill: #111214;
+  --brand-green-accent: #43c286;
+  --brand-green-accent-hover: #57d199;
+  --brand-green-accent-soft: rgba(67, 194, 134, .18);
+  --brand-green-accent-2: #2c5a42;
+  --brand-green-fill: #43c286;
+  --brand-green-fill-hover: #57d199;
+  --brand-green-on-fill: #04140c;
+  --brand-teal-accent: #5fc4cc;
+  --brand-teal-accent-hover: #87d3d9;
+  --brand-teal-accent-soft: rgba(95, 196, 204, .14);
+  --brand-teal-accent-2: #2f565a;
+  --brand-teal-fill: #5fc4cc;
+  --brand-teal-fill-hover: #87d3d9;
+  --brand-teal-on-fill: #111214;
+  --brand-brown-accent: #c9a387;
+  --brand-brown-accent-hover: #d6baa5;
+  --brand-brown-accent-soft: rgba(201, 163, 135, .14);
+  --brand-brown-accent-2: #574940;
+  --brand-brown-fill: #c9a387;
+  --brand-brown-fill-hover: #d6baa5;
+  --brand-brown-on-fill: #17120e;
+  --brand-graphite-accent: #b4bac3;
+  --brand-graphite-accent-hover: #c7cbd2;
+  --brand-graphite-accent-soft: rgba(180, 186, 195, .14);
+  --brand-graphite-accent-2: #4f5256;
+  --brand-graphite-fill: #b4bac3;
+  --brand-graphite-fill-hover: #c7cbd2;
+  --brand-graphite-on-fill: #111214;
+  --shadow-card: none;
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, .55), 0 0 0 1px #2e3136;
+}
+:root[data-theme="warm-sand"] {
+  --frame: #ebeae5;
+  --paper: #f8f8f6;
+  --canvas: #efeee9;
+  --sunken: #f2f2ef;
+  --hover: #f0f0ec;
+  --line: #e4e3df;
+  --line-strong: #d3d2cd;
+  --text: #1a1c1f;
+  --muted: #63666b;
+  --faint: #8a8d92;
+  --skel: #efeee9;
+  --pv-canvas: #e6e6e3;
+  --brand-ink-accent-soft: rgba(26, 28, 31, .06);
+}
+:root[data-theme="cool-grey"] {
+  --frame: #e3e6ea;
+  --paper: #f4f6f8;
+  --canvas: #eceff3;
+  --sunken: #eef0f3;
+  --hover: #eceff2;
+  --line: #dde1e7;
+  --line-strong: #cbd2da;
+  --text: #161a1f;
+  --muted: #5a626d;
+  --faint: #87909b;
+  --skel: #eceff3;
+  --pv-canvas: #e2e6eb;
+  --brand-ink-accent-soft: rgba(22, 26, 31, .06);
+}
+:root[data-theme="graphite"] {
+  color-scheme: dark;
+  --frame: #0b0c0e;
+  --paper: #111214;
+  --canvas: #16171b;
+  --sunken: #15161a;
+  --surface: #191b1e;
+  --raised: #1f2125;
+  --hover: #202226;
+  --line: #2a2c31;
+  --line-strong: #3a3d43;
+  --text: #e8e9eb;
+  --muted: #9a9ea5;
+  --faint: #7b7f86;
+  --ink: #34373e;
+  --ink-hover: #3d4048;
+  --on-ink: #f2f3f5;
+  --accent: #86abdf;
+  --accent-hover: #a3c0e8;
+  --accent-soft: rgba(134, 171, 223, .14);
+  --accent-line: rgba(134, 171, 223, .38);
+  --accent-2: #3f5878;
+  --accent-fill: #86abdf;
+  --accent-fill-hover: #a3c0e8;
+  --on-fill: #111214;
+  --ok: #7fc296;
+  --ok-bg: rgba(127, 194, 150, .14);
+  --rv: #dcae5e;
+  --rv-bg: rgba(220, 174, 94, .15);
+  --ex: #ec8a7e;
+  --ex-bg: rgba(236, 138, 126, .15);
+  --dr: #a7aab0;
+  --dr-bg: rgba(167, 170, 176, .12);
+  --skel: #222428;
+  --scrim: rgba(0, 0, 0, .55);
+  --bubble: #2b2e34;
+  --on-bubble: #eceef0;
+  --logo-tile: var(--raised);
+  --pv-canvas: #0d0e10;
+  --brand-ink-accent-soft: rgba(232, 233, 235, .08);
+  --brand-blue-accent: #86abdf;
+  --brand-blue-accent-hover: #a3c0e8;
+  --brand-blue-accent-soft: rgba(134, 171, 223, .14);
+  --brand-blue-accent-2: #3f5878;
+  --brand-blue-fill: #86abdf;
+  --brand-blue-fill-hover: #a3c0e8;
+  --brand-blue-on-fill: #111214;
+  --brand-green-accent: #43c286;
+  --brand-green-accent-hover: #57d199;
+  --brand-green-accent-soft: rgba(67, 194, 134, .18);
+  --brand-green-accent-2: #2c5a42;
+  --brand-green-fill: #43c286;
+  --brand-green-fill-hover: #57d199;
+  --brand-green-on-fill: #04140c;
+  --brand-teal-accent: #5fc4cc;
+  --brand-teal-accent-hover: #87d3d9;
+  --brand-teal-accent-soft: rgba(95, 196, 204, .14);
+  --brand-teal-accent-2: #2f565a;
+  --brand-teal-fill: #5fc4cc;
+  --brand-teal-fill-hover: #87d3d9;
+  --brand-teal-on-fill: #111214;
+  --brand-brown-accent: #c9a387;
+  --brand-brown-accent-hover: #d6baa5;
+  --brand-brown-accent-soft: rgba(201, 163, 135, .14);
+  --brand-brown-accent-2: #574940;
+  --brand-brown-fill: #c9a387;
+  --brand-brown-fill-hover: #d6baa5;
+  --brand-brown-on-fill: #17120e;
+  --brand-graphite-accent: #b4bac3;
+  --brand-graphite-accent-hover: #c7cbd2;
+  --brand-graphite-accent-soft: rgba(180, 186, 195, .14);
+  --brand-graphite-accent-2: #4f5256;
+  --brand-graphite-fill: #b4bac3;
+  --brand-graphite-fill-hover: #c7cbd2;
+  --brand-graphite-on-fill: #111214;
+  --shadow-card: none;
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, .55), 0 0 0 1px #2e3136;
+}
+:root[data-theme="warm-charcoal"] {
+  color-scheme: dark;
+  --frame: #0d0c0a;
+  --paper: #141311;
+  --canvas: #191815;
+  --sunken: #181714;
+  --surface: #1c1b18;
+  --raised: #22211d;
+  --hover: #24221e;
+  --line: #2e2c28;
+  --line-strong: #403d38;
+  --text: #ece9e3;
+  --muted: #a39f97;
+  --faint: #7f7b74;
+  --ink: #34373e;
+  --ink-hover: #3d4048;
+  --on-ink: #f2f3f5;
+  --accent: #86abdf;
+  --accent-hover: #a3c0e8;
+  --accent-soft: rgba(134, 171, 223, .14);
+  --accent-line: rgba(134, 171, 223, .38);
+  --accent-2: #3f5878;
+  --accent-fill: #86abdf;
+  --accent-fill-hover: #a3c0e8;
+  --on-fill: #111214;
+  --ok: #7fc296;
+  --ok-bg: rgba(127, 194, 150, .14);
+  --rv: #dcae5e;
+  --rv-bg: rgba(220, 174, 94, .15);
+  --ex: #ec8a7e;
+  --ex-bg: rgba(236, 138, 126, .15);
+  --dr: #a7aab0;
+  --dr-bg: rgba(167, 170, 176, .12);
+  --skel: #26241f;
+  --scrim: rgba(0, 0, 0, .55);
+  --bubble: #2b2e34;
+  --on-bubble: #eceef0;
+  --logo-tile: var(--raised);
+  --pv-canvas: #0f0e0c;
+  --brand-ink-accent-soft: rgba(236, 233, 227, .08);
+  --brand-blue-accent: #86abdf;
+  --brand-blue-accent-hover: #a3c0e8;
+  --brand-blue-accent-soft: rgba(134, 171, 223, .14);
+  --brand-blue-accent-2: #3f5878;
+  --brand-blue-fill: #86abdf;
+  --brand-blue-fill-hover: #a3c0e8;
+  --brand-blue-on-fill: #111214;
+  --brand-green-accent: #43c286;
+  --brand-green-accent-hover: #57d199;
+  --brand-green-accent-soft: rgba(67, 194, 134, .18);
+  --brand-green-accent-2: #2c5a42;
+  --brand-green-fill: #43c286;
+  --brand-green-fill-hover: #57d199;
+  --brand-green-on-fill: #04140c;
+  --brand-teal-accent: #5fc4cc;
+  --brand-teal-accent-hover: #87d3d9;
+  --brand-teal-accent-soft: rgba(95, 196, 204, .14);
+  --brand-teal-accent-2: #2f565a;
+  --brand-teal-fill: #5fc4cc;
+  --brand-teal-fill-hover: #87d3d9;
+  --brand-teal-on-fill: #111214;
+  --brand-brown-accent: #c9a387;
+  --brand-brown-accent-hover: #d6baa5;
+  --brand-brown-accent-soft: rgba(201, 163, 135, .14);
+  --brand-brown-accent-2: #574940;
+  --brand-brown-fill: #c9a387;
+  --brand-brown-fill-hover: #d6baa5;
+  --brand-brown-on-fill: #17120e;
+  --brand-graphite-accent: #b4bac3;
+  --brand-graphite-accent-hover: #c7cbd2;
+  --brand-graphite-accent-soft: rgba(180, 186, 195, .14);
+  --brand-graphite-accent-2: #4f5256;
+  --brand-graphite-fill: #b4bac3;
+  --brand-graphite-fill-hover: #c7cbd2;
+  --brand-graphite-on-fill: #111214;
+  --shadow-card: none;
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, .55), 0 0 0 1px #2e3136;
+}
+body { background: var(--paper); color: var(--text); font-family: var(--sans); }
+
+/* ── Components (li-*) ── */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap');
+
+/* Ledger Ink component styles. Every colour is a token from tokens.css.
+   Class prefix `li-` keeps these apart from the type-style classes
+   (.body, .pill, .chip ...) that tokens.css generates. Values mirror the
+   shipped components in adoptwebui (StudioButton, StudioTag, StudioCard,
+   StudioPageHeader, StudioConfirmDialog, books/*). */
+
+/* ── Page base ─────────────────────────────────────────────────────────── */
+.li-page {
+  margin: 0;
+  padding: 16px;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.li-page *, .li-page *::before, .li-page *::after { box-sizing: border-box; }
+.li-num { font-variant-numeric: tabular-nums lining-nums; }
+.li-muted { color: var(--muted); }
+.li-faint { color: var(--faint); }
+.li-mono { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+.li-in { color: var(--ok); }            /* money in: green with a plus */
+.li-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.li-stack { display: flex; flex-direction: column; gap: 12px; }
+.li-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.li-link:hover { color: var(--accent-hover); }
+.li-icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.li-icon-sm { width: 14px; height: 14px; }
+.li-icon-nav { width: 18px; height: 18px; }
+
+/* Thin themed scrollbars on every scroller */
+.li-scroll { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.li-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.li-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+
+/* Focus: keyboard only, accent ring */
+.li-btn:focus, .li-seg button:focus, .li-chip:focus, .li-pager-btn:focus, .li-iconbtn:focus, .li-close:focus, .li-nav-item:focus { outline: none; }
+.li-btn:focus-visible, .li-seg button:focus-visible, .li-chip:focus-visible, .li-pager-btn:focus-visible,
+.li-iconbtn:focus-visible, .li-close:focus-visible, .li-card-interactive:focus-visible, .li-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ── Button ────────────────────────────────────────────────────────────── */
+.li-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 34px; padding: 0 13px;
+  border-radius: var(--r-btn); border: 1px solid transparent;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 1;
+  white-space: nowrap; cursor: pointer;
+  transition: background var(--t-fast) ease, border-color var(--t-fast) ease, color var(--t-fast) ease, opacity var(--t-fast) ease;
+}
+.li-btn:disabled { opacity: .5; cursor: not-allowed; }
+/* Primary: the brand fill (Blue by default; ink under the Ink swatch). Never
+   --accent itself: a moving accent means an agent at work. */
+.li-btn-primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-fill); }
+.li-btn-primary:hover:not(:disabled) { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
+.li-btn-secondary { background: var(--surface); border-color: var(--line-strong); color: var(--text); }
+.li-btn-secondary:hover:not(:disabled) { background: var(--hover); }
+.li-btn-ghost { background: transparent; color: var(--muted); }
+.li-btn-ghost:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+/* Danger: the red family, filled. Label in --surface so it holds 4.5:1 in
+   both modes (white on #a3291f 7.3:1; #191b1e on #ec8a7e 7.0:1). */
+.li-btn-danger { background: var(--ex); border-color: var(--ex); color: var(--surface); }
+.li-btn-danger:hover:not(:disabled) { opacity: .9; }
+.li-btn-sm { height: 28px; padding: 0 10px; gap: 6px; font-size: 12.5px; }
+.li-btn-xs { height: 24px; padding: 0 8px; gap: 5px; font-size: 12px; }
+.li-btn-pending { cursor: progress; }
+.li-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: li-spin .8s linear infinite; }
+@keyframes li-spin { to { transform: rotate(360deg); } }
+
+/* Icon button (toolbar refresh, ⋮) */
+.li-iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted);
+  cursor: pointer; flex: none;
+}
+.li-iconbtn:hover { background: var(--hover); color: var(--text); }
+.li-iconbtn-bare { border-color: transparent; background: transparent; }
+
+/* ── Status pill ───────────────────────────────────────────────────────── */
+.li-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; padding: 0 8px; border-radius: var(--r-pill); border: 1px solid transparent;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500; line-height: 1;
+  white-space: nowrap; font-variant-numeric: tabular-nums lining-nums;
+}
+.li-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none; background: currentColor; }
+.li-pill-nodot::before { display: none; }
+.li-pill-ok { background: var(--ok-bg); color: var(--ok); }
+.li-pill-rv { background: var(--rv-bg); color: var(--rv); }
+.li-pill-ex { background: var(--ex-bg); color: var(--ex); }
+.li-pill-dr { background: var(--dr-bg); color: var(--dr); }
+.li-settled { color: var(--muted); font-size: 12.5px; }
+
+/* ── The working pill: the brand colour, moving = an agent working now ── */
+.li-working-cell { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; overflow: hidden; vertical-align: middle; }
+.li-working {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 22px; max-width: 168px; padding: 0 8px; border-radius: var(--r-pill);
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500; line-height: 1;
+  white-space: nowrap; overflow: hidden;
+  background: var(--accent-soft); color: var(--accent);
+}
+.li-working::before {
+  content: ""; flex: none; width: 6px; height: 6px; border-radius: 999px;
+  background: currentColor; animation: li-breathe 2s ease-out infinite;
+}
+.li-working-text {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 38%,
+    color-mix(in srgb, var(--accent) 40%, var(--accent-soft)) 50%, var(--accent) 62%, var(--accent) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;   /* never color: transparent */
+  animation: li-shimmer 2.2s linear infinite;
+}
+.li-stepof { flex: none; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@keyframes li-shimmer { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes li-breathe {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent); }
+}
+
+/* Run steps (review dialog, "What the run is doing") */
+.li-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.li-step { position: relative; display: flex; gap: 10px; padding: 0 0 12px 0; font-size: 13px; color: var(--faint); }
+.li-step::before { content: ""; width: 8px; height: 8px; margin-top: calc((1lh - 8px) / 2); border-radius: 50%; flex: none; background: var(--line-strong); }
+.li-step-done { color: var(--text); }
+.li-step-done::before { background: var(--accent); }
+.li-step-now { color: var(--accent); font-weight: 500; }
+.li-step-now::before { background: var(--accent); animation: li-breathe 2s ease-out infinite; }
+.li-runbar { display: flex; gap: 3px; margin-bottom: 14px; }
+.li-runbar span { flex: 1; height: 4px; border-radius: 2px; background: var(--sunken); }
+.li-runbar span.on { background: var(--accent); }
+
+/* ── Segmented control and queue chips ─────────────────────────────────── */
+.li-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.li-seg button {
+  font-family: var(--font-sans); font-size: 12.5px; padding: 5px 12px; border: 0;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.li-seg button + button { border-left: 1px solid var(--line); }
+.li-seg button:hover { color: var(--text); }
+.li-seg button[aria-pressed="true"] { background: var(--sel-bg); color: var(--sel-fg); font-weight: 600; }
+
+.li-chips { display: flex; gap: 6px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.li-chips::-webkit-scrollbar { display: none; }
+.li-chip {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  height: 30px; padding: 0 11px; border-radius: var(--r-btn);
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer;
+}
+.li-chip:hover { color: var(--text); border-color: var(--line-strong); }
+.li-chip[aria-pressed="true"] { background: var(--sel-bg); border-color: var(--sel-line); color: var(--sel-fg); }
+.li-chip .li-count { opacity: .7; font-variant-numeric: tabular-nums; }
+
+/* ── Card ──────────────────────────────────────────────────────────────── */
+.li-card { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.li-card-pad { padding: 16px; }
+.li-card-interactive { cursor: pointer; transition: border-color var(--t-fast) ease; }
+.li-card-interactive:hover { border-color: var(--line-strong); }
+.li-card-selected { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.li-card-heading { margin: 0 0 4px; font-family: var(--font-sans); font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text); }
+.li-figure { font-family: var(--font-sans); font-size: 24px; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums lining-nums; color: var(--text); }
+.li-card-foot { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Table ─────────────────────────────────────────────────────────────── */
+.li-table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--font-sans); }
+.li-table th {
+  padding: 9px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; text-align: left; white-space: nowrap;
+  color: var(--muted); background: var(--sunken); border-bottom: 1px solid var(--line);
+}
+.li-table td {
+  padding: 10px 14px; font-size: 13px; line-height: 1.5; color: var(--text);
+  border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap;
+}
+.li-table th, .li-table td { border-left: 0; border-right: 0; }
+.li-table tbody tr:last-child td { border-bottom: 0; }
+.li-table tbody tr { transition: background var(--t-fast) ease; }
+.li-table tbody tr:hover td { background: var(--hover); }
+.li-table tbody tr[aria-selected="true"] td { background: var(--accent-soft); }
+.li-table th[data-num], .li-table td[data-num] { text-align: right; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.li-table .li-name { font-weight: 500; }
+.li-table tbody tr[data-flash="on"] td { animation: li-flash 2.2s ease-out; }
+.li-table[aria-busy="true"] tbody td { opacity: .45; transition: opacity var(--t-fast) ease; }
+.li-table tfoot td { border-top: 1px solid var(--line); border-bottom: 0; font-weight: 500; }
+.li-suggest { color: var(--accent); text-decoration: underline dashed var(--accent-line); text-underline-offset: 3px; }
+@keyframes li-flash { 0%, 40% { background: var(--accent-soft); } 100% { background: transparent; } }
+.li-table-card { overflow: hidden; }
+
+/* ── Page header ───────────────────────────────────────────────────────── */
+.li-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 14px; }
+.li-header-text { min-width: 0; }
+.li-title { margin: 0 0 6px; font-family: var(--font-serif); font-size: 32px; font-weight: 400; letter-spacing: -0.015em; line-height: 1.1; color: var(--text); }
+.li-subtitle { margin: 0; font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 72ch; }
+.li-actions { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.li-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); }
+.li-tab { padding: 8px 0; margin-bottom: -1px; font-size: 13.5px; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; background: none; border-top: 0; border-left: 0; border-right: 0; font-family: var(--font-sans); }
+.li-tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent-fill); }
+@media (max-width: 860px) { .li-title { font-size: 28px; } .li-subtitle { font-size: 13.5px; } }
+
+/* ── Toolbar ───────────────────────────────────────────────────────────── */
+.li-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.li-spring { flex: 1; }
+.li-search {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--surface); color: var(--muted);
+  flex: 0 1 260px; min-width: 200px; cursor: text; transition: border-color var(--t-fast) ease;
+}
+.li-search:hover { border-color: var(--line-strong); }
+.li-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.li-search input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font: inherit; font-size: 13px; color: var(--text); }
+.li-search input::placeholder { color: var(--muted); }
+.li-search input:focus { outline: none; }
+.li-filter-on { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+.li-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.li-refresh-line { height: 2px; background: var(--accent); }
+.li-filter-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 4px 0 8px; border-radius: var(--r-pill); background: var(--sunken); color: var(--text); font-size: 12px; }
+
+/* ── Pager ─────────────────────────────────────────────────────────────── */
+.li-pager {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 8px 14px; border-top: 1px solid var(--line); background: var(--surface);
+  font-family: var(--font-sans); font-size: 12.5px; color: var(--muted);
+}
+.li-pager-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.li-pager-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.li-pager-nav { display: flex; align-items: center; gap: 2px; }
+.li-pager-btn {
+  display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px;
+  border: 1px solid transparent; border-radius: var(--r-btn); background: none; color: var(--muted);
+  font: inherit; font-size: 12.5px; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.li-pager-btn:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+.li-pager-btn:disabled { opacity: .35; cursor: not-allowed; }
+.li-pager-btn[aria-current="page"] { background: var(--sel-bg); border-color: var(--sel-line); color: var(--sel-fg); font-weight: 600; cursor: default; }
+.li-pager-gap { min-width: 20px; text-align: center; color: var(--muted); }
+.li-pager-step { display: none; }
+@media (max-width: 860px) {
+  .li-pager { flex-wrap: nowrap; gap: 8px; padding: 8px 8px 8px 16px; }
+  .li-pager-right { display: none; }
+  .li-pager-step { display: flex; align-items: center; gap: 2px; flex: none; }
+  .li-pager-step .li-pager-btn { min-width: 36px; height: 36px; border-color: var(--line); }
+}
+
+/* ── Overlays: scrim, drawer, dialog ───────────────────────────────────── */
+.li-scrim { position: absolute; inset: 0; background: var(--scrim); animation: li-scrim-in var(--t-scrim) ease; }
+.li-drawer {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 100%);
+  background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-pop);
+  padding: 18px 20px 28px; overflow-y: auto;
+  animation: li-sheet-in var(--t-sheet) cubic-bezier(0.16, 1, 0.3, 1);
+}
+.li-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: -18px -20px 18px; padding: 18px 20px 14px; border-bottom: 1px solid var(--line); }
+.li-drawer-title { margin: 0 0 4px; font-family: var(--font-serif); font-size: 23px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: var(--text); }
+.li-meta { font-size: 12.5px; color: var(--muted); }
+.li-hero-amt { margin: 0; font-family: var(--font-sans); font-size: 30px; font-weight: 500; line-height: 1.05; letter-spacing: -0.015em; font-variant-numeric: tabular-nums lining-nums; }
+.li-close {
+  flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: none; border-radius: var(--r-btn);
+  background: transparent; color: var(--muted); cursor: pointer; transition: background var(--t-fast) ease, color var(--t-fast) ease;
+}
+.li-close:hover { background: var(--hover); color: var(--text); }
+.li-dialog { width: min(440px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-modal); box-shadow: var(--shadow-pop); padding: 20px 20px 18px 22px; }
+.li-dialog-head { display: flex; align-items: flex-start; gap: 12px; }
+.li-dialog-title { flex: 1; min-width: 0; margin: 0; font-family: var(--font-serif); font-size: 22px; line-height: 1.25; font-weight: 400; color: var(--text); }
+.li-dialog-msg { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.li-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.li-tile { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; flex: none; background: var(--sunken); color: var(--muted); }
+.li-tile-ex { background: var(--ex-bg); color: var(--ex); }
+@keyframes li-scrim-in { from { opacity: 0; } }
+@keyframes li-sheet-in { from { transform: translateX(24px); } }
+
+/* ── Toast and tooltip (ink ground) ────────────────────────────────────── */
+.li-toast {
+  display: flex; align-items: flex-start; gap: 10px; max-width: min(440px, calc(100vw - 24px));
+  padding: 10px 10px 10px 14px; border-radius: var(--r-card);
+  font-family: var(--font-sans); font-size: 13px; background: var(--ink); color: var(--on-ink); box-shadow: var(--shadow-pop);
+  animation: li-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.li-toast-text { flex: 1; min-width: 0; line-height: 1.4; }
+.li-toast-icon { display: inline-flex; flex: none; margin-top: 2px; }
+.li-toast-ok .li-toast-icon { color: var(--ok-bg); }
+.li-toast-fail .li-toast-icon { color: var(--ex-bg); }
+/* In dark the -bg tints are translucent and vanish on the raised ink; the
+   lifted status colours read there instead (ok 5.7:1, ex 4.8:1 on ink). */
+[data-theme="dark"] .li-toast-ok .li-toast-icon { color: var(--ok); }
+[data-theme="dark"] .li-toast-fail .li-toast-icon { color: var(--ex); }
+.li-toast-close { flex: none; display: inline-flex; padding: 2px; color: inherit; opacity: .7; background: none; border: 0; border-radius: 4px; cursor: pointer; }
+.li-toast-close:hover { opacity: 1; }
+@keyframes li-toast-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.li-tip { display: inline-block; padding: 6px 9px; border-radius: 6px; background: var(--ink); color: var(--on-ink); font-family: var(--font-sans); font-size: 12px; line-height: 1.35; box-shadow: var(--shadow-pop); }
+
+/* ── Empty state ───────────────────────────────────────────────────────── */
+.li-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px;
+  border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card);
+  max-width: 560px; margin: 0 auto; padding: 26px 30px 24px; }
+.li-empty-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--sunken); color: var(--muted); margin-bottom: 2px; }
+.li-empty-title { margin: 0; font-family: var(--font-serif); font-size: 19px; line-height: 1.25; font-weight: 400; color: var(--text); }
+.li-empty-desc { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); max-width: 52ch; }
+.li-empty-line { font-size: 13px; color: var(--muted); }
+
+/* ── Skeleton: one bar per line, breathing, no sheen ───────────────────── */
+.li-skel { display: inline-block; height: .62em; vertical-align: middle; background: var(--skel); animation: li-skel 1.8s ease-in-out infinite; }
+@keyframes li-skel { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* ── Shell: frame, sidebar, inset page panel ───────────────────────────── */
+.li-shell { display: flex; min-height: 100%; background: var(--frame); color: var(--text); font-family: var(--font-sans); }
+.li-side { width: 236px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 14px 10px 12px; }
+.li-brand { display: flex; align-items: center; gap: 8px; padding: 4px 10px 14px; font-size: 14px; font-weight: 600; color: var(--text); }
+.li-brand img { width: 22px; height: 22px; }
+.li-nav-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: none; border-radius: var(--r-btn);
+  background: transparent; color: var(--muted); font-family: var(--font-sans); font-size: 13.5px; font-weight: 500; text-align: left; cursor: pointer;
+  transition: background var(--t-fast) ease, color var(--t-fast) ease;
+}
+.li-nav-item:hover { background: var(--hover); color: var(--text); }
+.li-nav-item[aria-current="page"] { background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow-card); color: var(--text); }
+.li-nav-item .li-nav-label { flex: 1; }
+.li-nav-count { font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+.li-panel { flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-modal); box-shadow: var(--shadow-card); overflow: hidden; }
+.li-topbar { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.li-topbar-name { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.li-topbar-sep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+.li-content { padding: 20px 32px 64px; }
+@media (max-width: 860px) {
+  .li-side { display: none; }
+  .li-panel { margin: 0; border-radius: 0; border: 0; }
+  .li-content { padding: 20px 16px; }
+}
+
+/* ── Reduced motion: everything still ──────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .li-working::before, .li-step-now::before, .li-skel, .li-spin,
+  .li-scrim, .li-drawer, .li-toast, .li-table tbody tr[data-flash="on"] td { animation: none; }
+  .li-working-text { animation: none; background: none; -webkit-text-fill-color: currentColor; }
+}
+
+
+/* Page. Ledger Ink tokens only. */
+html { scroll-padding-top: 72px; }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px max(20px, env(safe-area-inset-right, 0px)) 56px max(20px, env(safe-area-inset-left, 0px)); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+h2 { font-family: var(--sans); font-size: 15px; font-weight: 600; margin: 0; color: var(--text); }
+.sec { margin-top: 34px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sec-head p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.brand svg { width: 22px; height: 22px; flex: none; }
+.view { display: flex; align-items: center; gap: 10px; }
+.view small { font-size: 12px; color: var(--muted); }
+.li-seg button { min-height: 32px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-top: 22px; }
+h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.08; letter-spacing: -0.015em; color: var(--text); text-wrap: balance; }
+.lede { margin: 10px 0 0; font-size: 15px; color: var(--muted); max-width: 74ch; }
+.asof { font-size: 12.5px; color: var(--muted); white-space: nowrap; text-align: right; }
+.asof b { display: block; font-size: 13px; color: var(--text); font-weight: 600; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .asof { text-align: left; } }
+
+/* How it ships */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); overflow: hidden; }
+.how div { padding: 12px 16px; display: flex; gap: 10px; align-items: flex-start; }
+.how div + div { border-left: 1px solid var(--line); }
+.how i { width: 26px; height: 12px; border-radius: 3px; flex: none; margin-top: 4px; }
+.how b { display: block; font-size: 13.5px; }
+.how span { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 760px) { .how { grid-template-columns: 1fr; } .how div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* Ship cards */
+.ships { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .ships { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ships { grid-template-columns: 1fr; } }
+.ship { padding: 14px 16px 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; text-align: left; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); transition: border-color var(--t-fast) ease; }
+.ship:hover { border-color: var(--line-strong); }
+.ship:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ship .when { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ship .date { font-size: 26px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums lining-nums; }
+.ship .dow { font-size: 12.5px; color: var(--muted); }
+.ship .what { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.ship .who { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.meter { height: 4px; border-radius: 2px; background: var(--sunken); overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--accent-2); }
+.ship .now { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+.ship .foot { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+
+/* Timeline */
+.tl-card { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.tl-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.tl { min-width: 940px; position: relative; }
+.tl-row { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
+.tl-head { position: sticky; top: 0; z-index: 4; background: var(--surface); border-bottom: 1px solid var(--line-strong); border-radius: var(--r-card) var(--r-card) 0 0; }
+.tl-head .lab { padding: 10px 14px; font-size: 12px; color: var(--muted); display: flex; align-items: flex-end; }
+.axis { position: relative; height: 44px; }
+.axis .m { position: absolute; top: 6px; font-size: 11.5px; font-weight: 600; color: var(--text); padding-left: 6px; }
+.axis .w { position: absolute; bottom: 6px; font-size: 11.5px; color: var(--muted); padding-left: 6px; border-left: 1px solid var(--line); height: 18px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.group { padding: 12px 14px 6px; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--sunken); border-bottom: 1px solid var(--line); grid-column: 1 / -1; display: flex; justify-content: space-between; }
+.lane { border-bottom: 1px solid var(--line); }
+.lane > .lab { padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); cursor: pointer; background: none; border-top: 0; border-left: 0; border-bottom: 0; text-align: left; font: inherit; color: inherit; }
+.lane > .lab:hover { background: var(--hover); }
+.lane > .lab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lane .t1 { font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.lane .t2 { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.chev { width: 14px; height: 14px; flex: none; color: var(--muted); transition: transform var(--t-fast) ease; }
+.lane[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.track { position: relative; min-height: 58px; }
+.grid { position: absolute; inset: 0; pointer-events: none; }
+.grid .wk { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+.grid .hol { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 7px); opacity: .9; }
+.grid .today { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--text); }
+.bar { position: absolute; top: 50%; height: 24px; transform: translateY(-50%); border-radius: 5px; border: 0; padding: 0 8px; display: flex; align-items: center; font: 500 11.5px/1 var(--sans); white-space: nowrap; overflow: hidden; cursor: pointer; z-index: 1; }
+.bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.k-build { background: var(--accent-fill); color: var(--on-fill); }
+.k-test { background: var(--accent-2); color: var(--text); }
+.k-live { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-line); background-image: repeating-linear-gradient(135deg, var(--accent-line) 0 1px, transparent 1px 6px); }
+.k-prep { background: var(--sunken); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.k-resolve { background: var(--rv-bg); color: var(--rv); box-shadow: inset 0 0 0 1px var(--rv-bg); }
+.k-session { background: var(--dr-bg); color: var(--dr); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.k-done { background: var(--ok-bg); color: var(--ok); }
+.k-exec { background: var(--text); color: var(--surface); }
+.k-drop { background: var(--muted); }
+.past { opacity: .55; }
+.dia { position: absolute; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%) rotate(45deg); border-radius: 2px; border: 0; padding: 0; cursor: pointer; z-index: 2; }
+.dia.ship-d { background: var(--ok); box-shadow: 0 0 0 3px var(--surface); }
+.dia.gate { width: 10px; height: 10px; background: var(--rv); box-shadow: 0 0 0 2px var(--surface); top: 22%; }
+.dia.drop { width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--muted); box-shadow: 0 0 0 2px var(--surface); }
+.tl-note { margin: 0; padding: 10px 14px 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.tl-note b { color: var(--text); font-weight: 600; }
+.dia:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.livelabel { position: absolute; top: 50%; transform: translate(12px, -50%); font-size: 12px; font-weight: 600; color: var(--ok); white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.tasks { display: none; grid-column: 1 / -1; background: var(--paper); }
+.lane[aria-expanded="true"] + .tasks { display: block; }
+.task { display: grid; grid-template-columns: 236px minmax(0, 1fr); border-top: 1px solid var(--line); }
+.task .lab { padding: 6px 14px 6px 34px; font-size: 12.5px; line-height: 1.35; border-right: 1px solid var(--line); display: flex; gap: 8px; align-items: flex-start; }
+.task .lab .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; margin-top: 5px; background: var(--line-strong); }
+.task .lab .dot.ok { background: var(--ok); }
+.task .lab .dot.rv { background: var(--rv); }
+.task .lab .dot.ac { background: var(--accent); }
+.task .track { min-height: 30px; }
+.task .bar { height: 14px; padding: 0; border-radius: 3px; }
+.task .dia { width: 11px; height: 11px; }
+.tl-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); align-items: center; }
+.tl-foot span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 10px; border-radius: 3px; display: inline-block; }
+.sw.d { width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); }
+.sw.hol { background: repeating-linear-gradient(135deg, var(--line-strong) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--line); }
+.sw.today { width: 2px; height: 14px; background: var(--text); border-radius: 0; }
+.hint { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+/* Popover */
+.pop { position: fixed; z-index: 50; width: min(340px, calc(100vw - 24px)); background: var(--raised); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-pop); padding: 12px 14px 12px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast) ease, transform var(--t-fast) ease; }
+.pop.on { opacity: 1; transform: none; pointer-events: auto; }
+.pop .k { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.pop .h { font-size: 14px; font-weight: 600; line-height: 1.35; margin: 4px 0 8px; }
+.pop dl { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 10px; margin: 0; font-size: 12.5px; }
+.pop dt { color: var(--muted); }
+.pop dd { margin: 0; }
+.pop .note { margin-top: 10px; padding: 8px 10px; border-radius: var(--r-btn); background: var(--sunken); font-size: 12px; line-height: 1.45; }
+.pop .note b { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+
+/* Lists */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+.card { border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); overflow: hidden; }
+.card > header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.card > header span { font-size: 12px; color: var(--muted); }
+.day { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.day:last-child { border-bottom: 0; }
+.day .d { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.day .d small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.item { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; padding: 2px 0; }
+.item + .item { margin-top: 6px; }
+.item .tag { flex: none; font-size: 11.5px; font-weight: 500; padding: 1px 6px; border-radius: var(--r-pill); margin-top: 1px; }
+.tag.Resolve { background: var(--rv-bg); color: var(--rv); }
+.tag.Adopt { background: var(--sunken); color: var(--muted); }
+.tag.Both { background: var(--dr-bg); color: var(--dr); }
+.item small { display: block; color: var(--muted); font-size: 12px; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.ask:last-child { border-bottom: 0; }
+.ask .q { font-size: 13px; font-weight: 500; line-height: 1.4; }
+.ask .m { grid-column: 1 / -1; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.ask .m b { color: var(--text); font-weight: 500; }
+.by { padding: 8px 16px; background: var(--sunken); font-size: 12px; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+.by span { font-weight: 400; color: var(--muted); }
+.li-pill { flex: none; }
+.risks { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.risk { padding: 14px 16px; }
+.risk h3 { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+.risk p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.risk p b { color: var(--text); font-weight: 500; }
+.internal-only { display: none !important; }
+body.adopt .internal-only { display: revert !important; }
+body.adopt .risks.internal-only { display: grid !important; }
+.banner { margin-top: 14px; padding: 10px 14px; border-radius: var(--r-card); background: var(--rv-bg); color: var(--rv); font-size: 13px; display: none; }
+body.adopt .banner { display: block; }
+.rules { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.rules li { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); font-size: 13px; line-height: 1.45; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 24px; font-size: 13px; }
+.people div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.people span { color: var(--muted); }
+.src { margin-top: 26px; font-size: 12px; color: var(--faint); line-height: 1.5; }
+.src a { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .pop, .chev, .ship { transition: none; } }
+
+@media print {
+  @page { size: 420mm 297mm; margin: 10mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  .view, .pop, .banner-internal, .sec-head p, .chev, #src { display: none !important; }
+  section[aria-labelledby="h-tl"] { break-before: page; }
+  .ships { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .how { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .how div + div { border-top: 0 !important; border-left: 1px solid var(--line) !important; }
+  .hero { grid-template-columns: minmax(0, 1fr) auto !important; }
+  .asof { text-align: right !important; }
+  .ship, .card, .tl-row, .ask, .day, .risk, .sec-head { break-inside: avoid; }
+  .tl-scroll { overflow: visible !important; }
+  .sec { break-inside: auto; }
+}
+
+.view, .banner, .tasks, .chev { display: none !important; }
+.lane .lab { cursor: default; }
+.ships { display: block !important; }
+.mx-wrap { border: 1px solid var(--line); border-radius: var(--r-lg, 10px); background: var(--surface); overflow: hidden; }
+.mx { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.mx th, .mx td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mx thead th { background: var(--sunken); font-size: 12px; font-weight: 600; color: var(--muted); }
+.mx tbody tr:last-child th, .mx tbody tr:last-child td { border-bottom: 0; }
+.mx tbody th b { display: block; font-size: 14px; font-weight: 600; }
+.mx tbody th span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; font-weight: 400; }
+.mx .mxd { display: block; font-size: 22px; font-weight: 500; color: var(--ok); letter-spacing: -0.01em; }
+.mx small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 700px) { .mx th, .mx td { padding: 10px; } .mx .mxd { font-size: 17px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6698_99)">
+<path d="M5.3832 0.00617539C2.45887 0.13994 0.0977433 2.53538 0.00357974 5.46149C-0.0492223 7.09484 0.591442 8.57944 1.6554 9.6434C2.678 10.6651 4.08956 11.2979 5.64988 11.2979H7.41872C8.05057 11.2979 8.56278 10.7857 8.56278 10.1538H9.01071C9.01071 10.7857 9.52288 11.2979 10.1547 11.2979H11.2988V5.64894C11.2988 2.44122 8.62438 -0.14255 5.3841 0.00617539H5.3832ZM9.00984 9.00977H5.70883C3.83612 9.00977 2.27847 7.50492 2.28814 5.63222C2.29694 3.79383 3.79037 2.29866 5.62876 2.2881C7.50234 2.27666 9.00984 3.83518 9.00984 5.70967V9.00977Z" fill="#0364FF"/>
+<path d="M9.0098 11.7449V17.5655H8.56183C8.56183 16.9327 8.04966 16.4205 7.41781 16.4205H5.73255C2.60492 16.4205 0.00794307 18.9269 2.28008e-05 22.0536C-0.00437735 23.6201 0.628365 25.0378 1.65448 26.0639C2.6806 27.09 4.09833 27.7228 5.66478 27.7184C8.79242 27.7096 11.2979 25.1135 11.2979 21.9859V12.889C11.2979 12.2571 10.7857 11.7449 10.1538 11.7449H9.0098ZM9.0098 22.0694C9.0098 24.0029 7.36854 25.5596 5.40782 25.4215C3.75248 25.3053 2.41219 23.965 2.29603 22.3097C2.15874 20.349 3.71552 18.7077 5.64805 18.7077H9.00892V22.0686L9.0098 22.0694Z" fill="#FFB1F2"/>
+<path d="M22.0721 18.7095C23.9254 18.7095 25.4329 20.217 25.4329 22.0703C25.4329 23.9236 23.9254 25.4311 22.0721 25.4311C20.2188 25.4311 18.7113 23.9236 18.7113 22.0703C18.7113 20.217 20.2188 18.7095 22.0721 18.7095ZM22.0721 16.4214C18.9524 16.4214 16.4232 18.9506 16.4232 22.0703C16.4232 25.19 18.9524 27.7192 22.0721 27.7192C25.1918 27.7192 27.721 25.19 27.721 22.0703C27.721 18.9506 25.1918 16.4214 22.0721 16.4214Z" fill="#FF5000"/>
+<path d="M26.0666 1.65448C25.0404 0.629243 23.6236 -0.00437738 22.0571 2.27696e-05C18.9295 0.00794307 16.4232 2.6058 16.4232 5.73342V7.41868C16.4232 8.05057 16.9353 8.56274 17.5672 8.56274V9.00979H12.889C12.2571 9.00979 11.7449 9.52197 11.7449 10.1538V11.2979H16.4232V15.9735H17.5672C18.1991 15.9735 18.7113 15.4613 18.7113 14.8294V11.2979H21.9885C25.1135 11.2979 27.7096 8.79593 27.721 5.67095C27.7272 4.10272 27.0936 2.68236 26.0666 1.65448ZM22.0087 9.00979H18.7113V5.64896C18.7113 3.7965 20.2188 2.28811 22.0721 2.28811C23.9254 2.28811 25.4778 3.84137 25.4321 5.73168C25.3863 7.62198 23.8436 9.00979 22.0087 9.00979Z" fill="#F6CC1C"/>
+<path d="M18.7113 16.4205V16.4302C18.7113 16.769 18.5511 17.085 18.2862 17.2953C17.7837 17.6948 17.3446 18.1718 16.989 18.7086H12.889C12.2571 18.7086 11.7449 18.1965 11.7449 17.5646V16.4205H18.7113Z" fill="#FFB1F2"/>
+</g>
+<defs>
+<clipPath id="clip0_6698_99">
+<rect width="28" height="28" fill="white"/>
+</clipPath>
+</defs>
+</svg><span>Adopt · Resolve Sleep Health pilot · <span id="kind"></span></span></div>
+    <div class="view">
+      <small>View</small>
+      <div class="li-seg" role="group" aria-label="View">
+        <button id="v-resolve" type="button" aria-pressed="true">Resolve</button>
+        <button id="v-adopt" type="button" aria-pressed="false">Adopt internal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1 id="finding"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="asof"><b>Status as of Dec 18, 2026</b>Dates are sign-off dates</div>
+  </div>
+
+  <div class="how" aria-label="How each agent ships">
+    <div><i class="k-build"></i><p style="margin:0"><b>Build</b><span>Adopt builds the agent and tests it on past, posted work.</span></p></div>
+    <div><i class="k-live"></i><p style="margin:0"><b>Live testing</b><span>It works on real daily work. Your reviewer checks the daily list; Adopt fixes and re-tests.</span></p></div>
+    <div><i class="k-done" style="background:var(--ok)"></i><p style="margin:0"><b>Live</b><span>Resolve signs off. From that day the agent does the work and people approve.</span></p></div>
+  </div>
+
+  <section class="sec" aria-labelledby="h-ships">
+    <div class="sec-head"><h2 id="h-ships">Go-live dates</h2><p>Each date is the day Resolve signs off.</p></div>
+    <div class="ships" id="ships"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-tl">
+    <div class="sec-head"><h2 id="h-tl">Timeline</h2><p>Hover or tap any bar for detail.</p></div>
+    <div class="tl-card">
+      <div class="tl-scroll"><div class="tl" id="tl"></div></div>
+      <p class="tl-note" id="tl-note"></p>
+      <div class="tl-foot">
+        <span><i class="sw k-build"></i>Build</span>
+        <span><i class="sw k-test"></i>Adopt testing</span>
+        <span><i class="sw k-live"></i>Live testing</span>
+        <span><i class="sw k-prep"></i>Inputs and walk-throughs</span>
+        <span><i class="sw k-exec"></i>Exec review</span>
+        <span><i class="sw d" style="background:var(--ok)"></i>Goes live</span>
+        <span><i class="sw d" style="background:var(--rv);width:8px;height:8px"></i>Resolve decides or provides</span>
+        <span><i class="sw hol"></i>Resolve holiday</span>
+        <span><i class="sw today"></i>Today</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="card" aria-labelledby="h-asks">
+      <header><h2 id="h-asks">Decisions we need from Resolve</h2><span id="asks-count"></span></header>
+      <div id="asks"></div>
+    </div>
+  </section>
+
+
+
+  <section class="sec" aria-labelledby="h-rules">
+    <div class="sec-head"><h2 id="h-rules">Ground rules</h2></div>
+    <ul class="rules" id="rules"></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-people">
+    <div class="sec-head"><h2 id="h-people">People</h2></div>
+    <div class="people" id="people"></div>
+  </section>
+
+  <p class="src" id="src"></p>
+</div>
+
+<div class="pop" id="pop" role="tooltip" aria-hidden="true"></div>
+
+<script>
+{
+const DATA = {"kind": "AP agents", "finding": "Both AP agents live across all six Resolve entities by Feb 12", "lede": "Two Adopt agents, rolled out to Resolve's six entities in three rollouts. AP intake prepares each bill from the AP mailboxes without posting. AP cash application proposes what to pay and records the payment and remittance once Resolve has paid. Every go-live follows live testing on real work and a two-day exec review.", "today": "2026-12-18", "start": "2026-12-14", "end": "2027-02-19", "holidays": ["2026-12-24", "2026-12-25", "2026-12-28", "2027-01-01"], "lanes": [{"agent": "AP intake", "rollout": "Rollout 1", "entities": "Resolve Sleep Health", "systems": "Business Central · Finance mailbox", "plan": "ap1", "reviewer": "Sendhuragan Ravichandran, Mukesh Sharma", "deliver": "2027-01-12", "now": "Running daily on the Finance inbox; sandbox entry in test", "phases": [{"s": "2026-12-03", "e": "2026-12-23", "k": "build", "label": "Build, since Dec 3"}, {"s": "2026-12-24", "e": "2026-12-28", "k": "test", "label": "Test"}, {"s": "2026-12-29", "e": "2027-01-07", "k": "live", "label": "Live testing"}, {"s": "2027-01-08", "e": "2027-01-11", "k": "exec", "label": "Exec"}, {"s": "2027-01-12", "e": "2027-01-12", "k": "deliver", "label": "Live"}]}, {"agent": "AP intake", "rollout": "Rollout 2", "entities": "Aveiro group · FreshAir · Sleep Therapeutics", "systems": "Sage Intacct · QuickBooks Online · NetSuite", "plan": "ap2", "reviewer": "Frederick Regala", "deliver": "2027-01-27", "now": "Mailboxes connected; review-sheet test from 21 Dec", "phases": [{"s": "2026-12-21", "e": "2027-01-05", "k": "build", "label": "Build"}, {"s": "2027-01-06", "e": "2027-01-08", "k": "test", "label": "Test"}, {"s": "2027-01-11", "e": "2027-01-22", "k": "live", "label": "Live testing"}, {"s": "2027-01-25", "e": "2027-01-26", "k": "exec", "label": "Exec"}, {"s": "2027-01-27", "e": "2027-01-27", "k": "deliver", "label": "Live"}]}, {"agent": "AP intake", "rollout": "Rollout 3", "entities": "Breathe Well · Chinook", "systems": "Sage 50 on premise", "plan": "ap3", "reviewer": "Tricia Warford; Chinook owner to name", "deliver": "2027-02-04", "now": "Learning sessions; mailboxes and Sage 50 route due 23 Dec", "phases": [{"s": "2026-12-17", "e": "2026-12-23", "k": "prep", "label": "Inputs"}, {"s": "2027-01-04", "e": "2027-01-13", "k": "build", "label": "Build"}, {"s": "2027-01-14", "e": "2027-01-15", "k": "test", "label": "Test"}, {"s": "2027-01-18", "e": "2027-02-01", "k": "live", "label": "Live testing"}, {"s": "2027-02-02", "e": "2027-02-03", "k": "exec", "label": "Exec"}, {"s": "2027-02-04", "e": "2027-02-04", "k": "deliver", "label": "Live"}]}, {"agent": "AP cash application", "rollout": "Rollout 1", "entities": "Resolve Sleep Health", "systems": "Business Central · CIBC", "plan": "cash1", "reviewer": "Frederick Regala; Johan Kirsten approves", "deliver": "2027-02-05", "now": "Payment list replayed on past runs; build starts 28 Dec", "phases": [{"s": "2026-12-28", "e": "2027-01-08", "k": "build", "label": "Build"}, {"s": "2027-01-11", "e": "2027-01-12", "k": "test", "label": "Test"}, {"s": "2027-01-13", "e": "2027-02-02", "k": "live", "label": "Live testing: 15 Jan run, month-end, 1 Feb rent"}, {"s": "2027-02-03", "e": "2027-02-04", "k": "exec", "label": "Exec"}, {"s": "2027-02-05", "e": "2027-02-05", "k": "deliver", "label": "Live"}]}, {"agent": "AP cash application", "rollout": "Rollout 2", "entities": "Aveiro group · FreshAir · Sleep Therapeutics", "systems": "Sage Intacct · QuickBooks Online · NetSuite", "plan": "cash2", "reviewer": "Frederick Regala; Johan and Garrett for FreshAir", "deliver": "2027-02-12", "now": "Starts 11 Jan, after Rollout 2 AP intake is built", "phases": [{"s": "2027-01-11", "e": "2027-01-19", "k": "build", "label": "Build"}, {"s": "2027-01-20", "e": "2027-01-22", "k": "test", "label": "Test"}, {"s": "2027-01-25", "e": "2027-02-05", "k": "live", "label": "Live testing: month-end, 1 Feb rent"}, {"s": "2027-02-08", "e": "2027-02-09", "k": "exec", "label": "Exec"}, {"s": "2027-02-12", "e": "2027-02-12", "k": "deliver", "label": "Live"}]}, {"agent": "AP cash application", "rollout": "Rollout 3", "entities": "Breathe Well · Chinook", "systems": "Sage 50 on premise", "plan": "cash3", "reviewer": "Tricia Warford; Chinook owner to name", "deliver": "2027-02-12", "now": "Starts 18 Jan, after Rollout 3 AP intake is built", "phases": [{"s": "2027-01-18", "e": "2027-01-22", "k": "build", "label": "Build"}, {"s": "2027-01-25", "e": "2027-01-26", "k": "test", "label": "Test"}, {"s": "2027-01-27", "e": "2027-02-05", "k": "live", "label": "Live testing"}, {"s": "2027-02-08", "e": "2027-02-09", "k": "exec", "label": "Exec"}, {"s": "2027-02-12", "e": "2027-02-12", "k": "deliver", "label": "Live"}]}], "plan": [{"key": "ap1", "section": "AP INTAKE · Rollout 1: Resolve Sleep Health (Business Central, Finance mailbox)", "tasks": [{"label": "Decision", "task": "Concur: agent enters non-inventory invoices straight into Business Central, Concur stays for employee expenses (Sendhu and Mukesh agree)", "team": "Resolve", "owner": "Johan Kirsten", "status": "Yet to start", "s": "2026-12-18", "e": "2026-12-22", "kind": "gate", "dep": "", "note": ""}, {"label": "Decision", "task": "Sendhu checks the sandbox invoices; written go to create (not post) in production", "team": "Resolve", "owner": "Sendhuragan Ravichandran, Ardem Tutunjian", "status": "Yet to start", "s": "2026-12-23", "e": "2026-12-23", "kind": "gate", "dep": "Sandbox invoices", "note": ""}]}, {"key": "ap2", "section": "AP INTAKE · Rollout 2: Aveiro group, FreshAir, Sleep Therapeutics (Sage Intacct, QuickBooks Online, NetSuite)", "tasks": []}, {"key": "ap3", "section": "AP INTAKE · Rollout 3: Breathe Well, Chinook (Sage 50 on premise)", "tasks": [{"label": "Decision", "task": "Breathe Well mailbox: invoices arrive at sleep@ and tricia@, which hold clinic mail; a dedicated AP address is suggested", "team": "Resolve", "owner": "Ardem Tutunjian, Mark Lohnes", "status": "Yet to start", "s": "2026-12-18", "e": "2026-12-23", "kind": "gate", "dep": "", "note": ""}, {"label": "Decision", "task": "How the agent reaches Sage 50 (remote desktop to the host, a data connection on it, or import files); supplier list, chart of accounts and 12 months of purchases", "team": "Resolve", "owner": "Mark Lohnes, Tricia Warford", "status": "Yet to start", "s": "2026-12-18", "e": "2026-12-23", "kind": "gate", "dep": "", "note": ""}, {"label": "People", "task": "Who runs Chinook and Sleep Therapeutics AP from January (one person takes both)", "team": "Resolve", "owner": "Ardem Tutunjian", "status": "Yet to start", "s": "2027-01-04", "e": "2027-01-08", "kind": "gate", "dep": "", "note": ""}]}, {"key": "cash1", "section": "AP CASH APPLICATION · Rollout 1: Resolve Sleep Health (Business Central, CIBC). Starts after Resolve AP intake is built", "tasks": []}, {"key": "cash2", "section": "AP CASH APPLICATION · Rollout 2: Aveiro group, FreshAir, Sleep Therapeutics. Starts after Rollout 2 AP intake is built", "tasks": []}, {"key": "cash3", "section": "AP CASH APPLICATION · Rollout 3: Breathe Well, Chinook. Starts after Rollout 3 AP intake is built", "tasks": []}], "asks": [{"rollout": "1", "entity": "Resolve", "for": "Intake", "ask": "Concur: enter non-inventory invoices straight into Business Central, Concur kept for employee expenses", "send": "A decision", "owner": "Johan Kirsten", "by": "2026-12-22", "holds": "What the agent enters, and where, in live testing", "status": "Decision needed", "src": "Open asks 22; workshop 15 Dec", "note": ""}, {"rollout": "1", "entity": "Resolve", "for": "Intake", "ask": "Permission for the app to move mail into folders", "send": "A decision after the test week", "owner": "Ardem Tutunjian", "by": "2027-01-08", "holds": "Sorting the mailbox itself; the agent only proposes until then", "status": "Decision needed", "src": "Open asks 24", "note": ""}, {"rollout": "3", "entity": "Breathe Well", "for": "Intake", "ask": "A dedicated AP address (today invoices reach sleep@ and tricia@, which hold clinic mail)", "send": "A decision, then read access", "owner": "Ardem Tutunjian, Mark Lohnes", "by": "2026-12-23", "holds": "All of Rollout 3 for Breathe Well", "status": "Decision needed", "src": "Tricia, 14 Dec", "note": ""}, {"rollout": "3", "entity": "Breathe Well, Chinook", "for": "Intake and cash app", "ask": "How the agent reaches Sage 50: remote desktop to the host, a data connection on it, or import files", "send": "A decision, and where the company file sits", "owner": "Mark Lohnes", "by": "2026-12-23", "holds": "All of Rollout 3, both agents", "status": "Decision needed", "src": "IT Access 21", "note": ""}, {"rollout": "1", "entity": "Resolve", "for": "Cash app", "ask": "How payments are recorded in Business Central: a journal file the team imports and posts, or a journal permission for the agent user", "send": "A decision", "owner": "Johan Kirsten, Mark Lohnes", "by": "2027-01-08", "holds": "Payment record and remittance build", "status": "Decision needed", "src": "", "note": ""}, {"rollout": "1", "entity": "Resolve", "for": "Cash app", "ask": "Bank upload file or payments keyed by hand; when the move to one bank account happens", "send": "A decision", "owner": "Johan Kirsten, Ardem Tutunjian", "by": "2027-01-08", "holds": "What the person paying receives", "status": "Decision needed", "src": "Open asks 28", "note": ""}], "owes": [], "risks": [], "exec": "Garrett Dennie, Johan Kirsten, Ardem Tutunjian; Deepak Anchala, Anirudh Diwakar, Pratyush Behera", "note": "CIBC switchover, after this plan: once CIBC's prior-day file starts (CIBC estimated 6 to 8 weeks from 10 Dec), both cash application agents move from the statements in Business Central to the daily file. Scheduled once these rollouts are live.", "rules": ["Rollout 1 is Resolve Sleep Health. Rollout 2 is the Aveiro group (Evora, Aveiro Sleep, CanSleep, Parkland), FreshAir and Sleep Therapeutics. Rollout 3 is Breathe Well and Chinook.", "The agents never post and never pay. Bills are prepared as Open or draft, Resolve makes every payment, and anything recorded in a ledger needs Resolve's written go first.", "Each go-live date is a sign-off date: live testing on real work, then a two-day exec review with both leadership teams, then go-live one or two working days later."], "people": [{"team": "Resolve Sleep", "role": "Executive sponsor", "name": "Garrett Dennie"}, {"team": "Resolve Sleep", "role": "Finance: approvals and decisions", "name": "Johan Kirsten"}, {"team": "Resolve Sleep", "role": "Project lead", "name": "Ardem Tutunjian"}, {"team": "Resolve Sleep", "role": "IT", "name": "Mark Lohnes"}, {"team": "Adopt AI", "role": "Executive sponsor", "name": "Deepak Anchala"}, {"team": "Adopt AI", "role": "Engagement manager", "name": "Anirudh Diwakar"}, {"team": "Adopt AI", "role": "Product manager and technical architect", "name": "Gajanan Sabhahit"}], "sources": "Prepared by Adopt AI. Status as of Dec 18, 2026.", "sheet": "", "sheet_name": "", "cfo": true};
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const md = (s) => { const d = pd(s); return MON[d.getMonth()] + ' ' + d.getDate(); };
+const dmd = (s) => { const d = pd(s); return DOW[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate(); };
+const range = (a, b) => a === b ? dmd(a) : md(a) + ' to ' + md(b);
+
+const TODAY = pd(DATA.today);
+const START = pd(DATA.start), END = pd(DATA.end);
+const DAYS = [];
+for (let d = new Date(START); d <= END; d.setDate(d.getDate() + 1)) if (d.getDay() % 6) DAYS.push(new Date(d));
+const N = DAYS.length;
+const idx = (s) => { const d = typeof s === 'string' ? pd(s) : s; let i = 0; while (i < N && DAYS[i] < d) i++; return i; };
+const xL = (s) => Math.max(0, idx(s)) / N * 100;
+const xR = (s) => { const d = pd(s); let i = idx(d); if (i < N && DAYS[i].getTime() === d.getTime()) i++; return Math.min(N, i) / N * 100; };
+const xC = (s) => (Math.min(N - 1, idx(s)) + 0.5) / N * 100;
+const wdays = (a, b) => { let n = 0; for (let d = pd(a); d <= pd(b); d.setDate(d.getDate() + 1)) if (d.getDay() % 6) n++; return n; };
+const HOL = DATA.holidays.map(pd);
+const isHol = (d) => HOL.some((h) => h.getTime() === d.getTime());
+
+let internal = false;
+const pub = (owner) => internal ? owner : String(owner).replace(/(AR|Adopt) engineer \(to name\)/g, 'Adopt team');
+
+const KIND = { build: 'Build', test: 'Adopt testing', live: 'Live testing', exec: 'Exec review', drop: 'Statements from Resolve', prep: 'Inputs and walk-throughs', resolve: 'Resolve provides', gate: 'Decision or milestone', session: 'Joint session', deliver: 'Goes live', done: 'Done' };
+const STATUS_PILL = { 'Done': 'ok', 'Received': 'ok', 'In progress': 'dr', 'Yet to start': 'dr', 'Open': 'rv', 'To confirm': 'rv', 'Decision needed': 'rv', 'Not yet asked': 'dr', 'Overdue': 'ex', 'At risk': 'rv', 'Blocked': 'ex' };
+const pill = (s) => `<span class="li-pill li-pill-${STATUS_PILL[s] || 'dr'}">${esc(s)}</span>`;
+
+const phaseState = (p) => pd(p.e) < TODAY ? 'Done' : pd(p.s) <= TODAY ? 'Under way' : 'Starts ' + md(p.s);
+
+/* ---------- header ---------- */
+$('kind').textContent = DATA.kind;
+$('finding').textContent = DATA.finding;
+$('lede').textContent = DATA.lede;
+
+/* ---------- ship cards ---------- */
+const lanesByDate = DATA.lanes.map((l, i) => ({ ...l, i })).filter((l) => !l.noship).sort((a, b) => pd(a.deliver) - pd(b.deliver));
+function drawShips() {
+  $('ships').innerHTML = lanesByDate.map((l) => {
+    const first = l.phases[0].s;
+    const total = wdays(first, l.deliver), gone = pd(first) > TODAY ? 0 : Math.min(total, wdays(first, DATA.today));
+    const pct = Math.round(gone / total * 100);
+    const cur = l.phases.find((p) => pd(p.s) <= TODAY && TODAY <= pd(p.e));
+    const state = cur ? KIND[cur.k] + ' under way' : pd(first) > TODAY ? 'Starts ' + md(first) : 'Between phases';
+    return `<button class="ship" type="button" data-lane="${l.i}" aria-label="${esc(l.agent + ', ' + l.rollout + ', live ' + dmd(l.deliver))}">
+      <div class="when"><span class="date">${esc(md(l.deliver))}</span><span class="dow">${esc(DOW[pd(l.deliver).getDay()])} · goes live</span></div>
+      <div><div class="what">${esc(l.agent)} · ${esc(l.rollout)}</div><div class="who">${esc(l.entities)}</div></div>
+      <div class="meter" aria-hidden="true"><span style="width:${pct}%"></span></div>
+      <div class="foot"><span>${esc(state)}</span><span class="num">${gone} of ${total} working days</span></div>
+      <div class="now">${esc(l.now)}</div>
+    </button>`;
+  }).join('');
+  for (const b of document.querySelectorAll('.ship')) b.addEventListener('click', () => openLane(+b.dataset.lane, true));
+}
+
+/* ---------- timeline ---------- */
+function gridHTML() {
+  let h = '';
+  DAYS.forEach((d, i) => { if (d.getDay() === 1) h += `<div class="wk" style="left:${i / N * 100}%"></div>`; });
+  DAYS.forEach((d, i) => { if (isHol(d)) h += `<div class="hol" style="left:${i / N * 100}%;width:${100 / N}%"></div>`; });
+  h += `<div class="today" style="left:${xC(DATA.today)}%"></div>`;
+  return `<div class="grid" aria-hidden="true">${h}</div>`;
+}
+function axisHTML() {
+  let h = '', lastM = -1;
+  DAYS.forEach((d, i) => {
+    if (d.getMonth() !== lastM) { h += `<span class="m" style="left:${i / N * 100}%">${MON[d.getMonth()]} ${d.getFullYear()}</span>`; lastM = d.getMonth(); }
+    if (d.getDay() === 1) h += `<span class="w" style="left:${i / N * 100}%">${d.getDate()}</span>`;
+  });
+  h += `<span class="w" style="left:${xC(DATA.today)}%;border-left:0;border-right:2px solid var(--text);padding:0 5px 0 0;color:var(--text);font-weight:600;transform:translateX(calc(-100% + 1px))">Today</span>`;
+  return h;
+}
+const POP = {};
+let popSeq = 0;
+function reg(o) { const id = 'p' + (popSeq++); POP[id] = o; return id; }
+function barHTML(p, small) {
+  const L = xL(p.s), R = xR(p.e), W = Math.max(R - L, 100 / N * 0.6);
+  const past = pd(p.e) < TODAY ? ' past' : '';
+  const id = reg(p);
+  const label = small ? '' : esc(p.label || '');
+  return `<button class="bar k-${p.k}${past}" type="button" data-pop="${id}" style="left:${L}%;width:${W}%" aria-label="${esc((p.title || p.label) + ', ' + range(p.s, p.e))}">${label}</button>`;
+}
+function diaHTML(p, cls) {
+  const id = reg(p);
+  return `<button class="dia ${cls}" type="button" data-pop="${id}" style="left:${xC(p.s)}%" aria-label="${esc((p.title || p.label) + ', ' + dmd(p.s))}"></button>`;
+}
+function drawTimeline() {
+  let h = `<div class="tl-row tl-head"><div class="lab">Agent · rollout</div><div class="axis">${axisHTML()}</div></div>`;
+  let lastAgent = '';
+  DATA.lanes.forEach((l, i) => {
+    if (l.agent !== lastAgent) {
+      const ls = DATA.lanes.filter((x) => x.agent === l.agent && !x.noship);
+      h += `<div class="tl-row"><div class="group"><span>${esc(l.agent)}</span><span>${ls.length ? (ls.length > 1 ? 'Last rollout live ' : 'Live ') + esc(md(ls[ls.length - 1].deliver)) : esc(l.systems)}</span></div></div>`;
+      lastAgent = l.agent;
+    }
+    const sec = DATA.plan.find((s) => s.key === l.plan);
+    let bars = '';
+    for (const p of l.phases) {
+      const o = { ...p, title: l.agent + ' · ' + l.rollout + ': ' + (p.label || KIND[p.k]), lane: l, phase: true };
+      bars += p.k === 'deliver' ? diaHTML(o, 'ship-d') + `<span class="livelabel" style="left:${xC(p.s)}%">Live ${esc(md(p.s))}</span>` : p.k === 'drop' ? diaHTML(o, 'drop') : barHTML(o);
+    }
+    if (sec) for (const t of sec.tasks) if (t.kind === 'gate' && t.team === 'Resolve' && t.status !== 'Done') bars += diaHTML({ ...t, s: t.e, title: t.task, isTask: true }, 'gate');
+    let tasks = '';
+    if (sec) for (const t of sec.tasks) {
+      const k = t.status === 'Done' ? 'done' : t.kind;
+      const dot = t.status === 'Done' ? 'ok' : t.team === 'Resolve' ? 'rv' : t.status === 'In progress' ? 'ac' : '';
+      const o = { ...t, k, title: t.task, isTask: true };
+      const mark = t.kind === 'drop' && t.status !== 'Done' ? diaHTML(o, 'drop') : (t.kind === 'deliver' || t.kind === 'gate') && t.s === t.e ? diaHTML(o, t.kind === 'deliver' ? 'ship-d' : 'gate') : barHTML(o, true);
+      tasks += `<div class="task"><div class="lab"><span class="dot ${dot}"></span><span>${esc(t.task.replace(/^DELIVERED: /, ''))}</span></div><div class="track">${gridHTML()}${mark}</div></div>`;
+    }
+    h += `<div class="tl-row lane" id="lane-${i}" aria-expanded="false">
+      <button class="lab" type="button" data-toggle="${i}" aria-controls="tasks-${i}">
+        <span class="t1"><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>${esc(l.rollout)} · ${esc(l.entities)}</span>
+        <span class="t2">${esc(l.systems)}</span>
+      </button>
+      <div class="track">${gridHTML()}${bars}</div>
+    </div><div class="tasks" id="tasks-${i}">${tasks}</div>`;
+  });
+  $('tl').innerHTML = h;
+  for (const b of document.querySelectorAll('[data-toggle]')) b.addEventListener('click', () => openLane(+b.dataset.toggle, false));
+  bindPops();
+}
+function openLane(i, scroll) {
+  const row = $('lane-' + i);
+  const open = row.getAttribute('aria-expanded') !== 'true' || scroll;
+  row.setAttribute('aria-expanded', open ? 'true' : 'false');
+  row.querySelector('[data-toggle]').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (scroll) row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+
+function drawMatrix() {
+  const agents = [...new Set(DATA.lanes.map((l) => l.agent))];
+  const rolls = [...new Set(DATA.lanes.map((l) => l.rollout))];
+  let h = '<div class="mx-wrap"><table class="mx"><thead><tr><th scope="col">Rollout</th>' + agents.map((a) => `<th scope="col">${esc(a)}</th>`).join('') + '</tr></thead><tbody>';
+  for (const r of rolls) {
+    const any = DATA.lanes.find((l) => l.rollout === r);
+    h += `<tr><th scope="row"><b>${esc(r)}</b><span>${esc(any.entities)}</span></th>` + agents.map((a) => {
+      const l = DATA.lanes.find((x) => x.rollout === r && x.agent === a);
+      if (!l) return '<td></td>';
+      const ex = l.phases.find((p) => p.k === 'exec');
+      const d = pd(l.deliver);
+      return `<td><span class="mxd">${MON[d.getMonth()]} ${d.getDate()}</span><small>${DOW[d.getDay()]}${ex ? ' · exec review ' + esc(range(ex.s, ex.e)) : ''}</small></td>`;
+    }).join('') + '</tr>';
+  }
+  $('ships').innerHTML = h + '</tbody></table></div>';
+}
+
+/* ---------- popover ---------- */
+const pop = $('pop');
+let pinned = null;
+function popHTML(o) {
+  const rows = [];
+  const when = o.s === o.e ? dmd(o.s) : range(o.s, o.e) + ' · ' + wdays(o.s, o.e) + ' working days';
+  rows.push(['When', when]);
+  if (o.phase) {
+    rows.push(['Entities', o.lane.entities]);
+    rows.push(['Systems', o.lane.systems]);
+    if ((o.k === 'live' || o.k === 'deliver') && o.lane.reviewer) rows.push(['Reviewer', o.lane.reviewer]);
+    if (o.k === 'exec') rows.push(['Who', DATA.exec]);
+    if (o.k === 'drop') rows.push(['Who', 'Resolve, by 10am Eastern']);
+    rows.push(['State', phaseState(o)]);
+  } else {
+    rows.push(['Who', pub(o.owner)]);
+    rows.push(['Team', o.team]);
+    if (o.dep) rows.push(['Needs', o.dep]);
+  }
+  const status = o.phase ? '' : pill(o.status);
+  const note = internal && o.note ? `<div class="note"><b>Adopt note</b>${esc(o.note)}</div>` : '';
+  const sub = o.phase && o.lane && !['deliver', 'prep', 'drop', 'exec'].includes(o.k) ? `<div class="note"><b>Where it stands</b>${esc(o.lane.now)}</div>` : '';
+  return `<div class="k"><span>${esc(KIND[o.k] || '')}</span>${status}</div>
+    <div class="h">${esc((o.title || '').replace(/^DELIVERED: /, ''))}</div>
+    <dl>${rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${sub}${note}`;
+}
+function place(el) {
+  const r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let x = r.left + r.width / 2 - pw / 2, y = r.bottom + 10;
+  if (y + ph > innerHeight - 8) y = r.top - ph - 10;
+  x = Math.max(12, Math.min(innerWidth - pw - 12, x));
+  pop.style.left = x + 'px'; pop.style.top = Math.max(8, y) + 'px';
+}
+function show(el) { const o = POP[el.dataset.pop]; if (!o) return; pop.innerHTML = popHTML(o); pop.classList.add('on'); pop.setAttribute('aria-hidden', 'false'); place(el); }
+function hide() { if (pinned) return; pop.classList.remove('on'); pop.setAttribute('aria-hidden', 'true'); }
+function bindPops() {
+  for (const el of document.querySelectorAll('[data-pop]')) {
+    el.addEventListener('mouseenter', () => { if (!pinned) show(el); });
+    el.addEventListener('mouseleave', hide);
+    el.addEventListener('focus', () => show(el));
+    el.addEventListener('blur', () => { pinned = null; hide(); });
+    el.addEventListener('click', (e) => { e.stopPropagation(); if (pinned === el) { pinned = null; hide(); } else { pinned = el; show(el); } });
+  }
+}
+document.addEventListener('click', () => { if (pinned) { pinned = null; hide(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = null; hide(); } });
+addEventListener('scroll', () => { if (!pinned) hide(); else place(pinned); }, { passive: true });
+
+/* ---------- lists ---------- */
+function drawNext() {
+  const lo = pd('2026-12-21'), hi = pd('2027-01-08');
+  const items = [];
+  for (const s of DATA.plan) for (const t of s.tasks) {
+    if (t.status === 'Done') continue;
+    const key = (t.kind === 'gate' || t.kind === 'resolve') ? t.e : t.s;
+    if (['gate', 'session', 'deliver', 'resolve', 'test', 'exec', 'drop'].includes(t.kind) && pd(key) >= lo && pd(key) <= hi) items.push({ ...t, key });
+  }
+  items.sort((a, b) => pd(a.key) - pd(b.key));
+  const by = {};
+  for (const t of items) (by[t.key] = by[t.key] || []).push(t);
+  $('next').innerHTML = Object.keys(by).sort((a, b) => pd(a) - pd(b)).map((k) => {
+    const d = pd(k);
+    return `<div class="day"><div class="d">${MON[d.getMonth()]} ${d.getDate()}<small>${DOW[d.getDay()]}${isHol(d) ? ' · holiday' : ''}</small></div><div>${by[k].map((t) =>
+      `<div class="item"><span class="tag ${esc(t.team)}">${esc(t.team)}</span><span>${esc(t.task.replace(/^DELIVERED: /, ''))}<small>${esc(pub(t.owner))}</small></span></div>`).join('')}</div></div>`;
+  }).join('');
+}
+function drawAsks() {
+  const open = DATA.asks.filter((a) => a.status !== 'Received');
+  $('asks-count').textContent = open.length + ' open';
+  const by = {};
+  for (const a of open) (by[a.by] = by[a.by] || []).push(a);
+  $('asks').innerHTML = Object.keys(by).sort((a, b) => pd(a) - pd(b)).map((k) => `<div class="by">By ${esc(dmd(k))}<span>${by[k].length} ${by[k].length === 1 ? 'item' : 'items'}</span></div>` + by[k].map((a) =>
+    `<div class="ask"><div class="q">${esc(a.ask)}</div>${pill(a.status)}<div class="m"><b>${esc(a.owner)}</b> · ${esc(a.entity)} · holds up: ${esc(a.holds)}${internal && a.note ? ' · <i>' + esc(a.note) + '</i>' : ''}</div></div>`).join('')).join('');
+}
+function drawOwes() {
+  $('owes').innerHTML = DATA.owes.map((o) => `<div class="ask"><div class="q">${esc(o.item)}</div>${pill(o.status)}<div class="m"><b>${esc(o.owner)}</b> · due ${esc(dmd(o.by))}</div></div>`).join('');
+}
+function drawDone() {
+  const done = [];
+  for (const s of DATA.plan) for (const t of s.tasks) if (t.status === 'Done') done.push(t);
+  $('done').innerHTML = done.map((t) => `<div class="ask"><div class="q">${esc(t.task)}</div>${pill('Done')}<div class="m">${esc(range(t.s, t.e))} · ${esc(t.owner)}</div></div>`).join('');
+}
+function drawRisks() {
+  $('risks').innerHTML = DATA.risks.map((r) => `<div class="card risk"><h3>${esc(r.risk)}</h3><p><b>If it slips:</b> ${esc(r.effect)}</p><p><b>What we do:</b> ${esc(r.action)}</p><p><b>${esc(r.owner)}</b> · decide by ${esc(md(r.by))}</p></div>`).join('');
+}
+$('tl-note').innerHTML = DATA.note ? '<b>CIBC switchover.</b> ' + esc(DATA.note.replace(/^CIBC switchover, after this plan: /, 'After this plan: ')) : '';
+if (!DATA.note) $('tl-note').remove();
+$('rules').innerHTML = DATA.rules.map((r) => `<li>${esc(r)}</li>`).join('');
+$('people').innerHTML = DATA.people.map((p) => `<div><span>${esc(p.team ? p.team + ' · ' : '')}${esc(p.role)}</span><b style="font-weight:500;text-align:right">${esc(p.name)}</b></div>`).join('');
+
+function render() {
+  popSeq = 0; for (const k in POP) delete POP[k];
+  drawMatrix(); drawTimeline(); drawAsks();
+  $('src').innerHTML = esc(DATA.sources) + (internal ? ` · Working sheet: <a href="${esc(DATA.sheet)}">${esc(DATA.sheet_name)}</a>` : '');
+}
+function setView(adopt) {
+  internal = adopt;
+  document.body.classList.toggle('adopt', adopt);
+  $('v-resolve').setAttribute('aria-pressed', String(!adopt));
+  $('v-adopt').setAttribute('aria-pressed', String(adopt));
+  const open = [...document.querySelectorAll('.lane[aria-expanded="true"]')].map((r) => r.id);
+  render();
+  for (const id of open) $(id)?.setAttribute('aria-expanded', 'true');
+}
+$('v-resolve').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search); setView(false); });
+$('v-adopt').addEventListener('click', () => { try { history.replaceState(null, '', '#internal'); } catch (e) {} setView(true); });
+addEventListener('hashchange', () => setView(false));
+setView(false);
+
+addEventListener('claude:export', (e) => e.detail.setRows('#asks', DATA.asks.map((a) => ({ Ask: a.ask, Owner: a.owner, Entity: a.entity, 'Needed by': a.by, 'Holds up': a.holds, Status: a.status }))));
+}
+</script>
+</body>
+</html>
